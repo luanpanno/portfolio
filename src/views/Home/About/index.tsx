@@ -4,7 +4,14 @@ import Section from '@components/Section';
 
 import { Details, Text } from './styles';
 
-const stack = ['React', 'Next.js', 'TypeScript', 'Node.js', 'C#', '.NET'];
+const stack = [
+  'TypeScript',
+  'React',
+  'Next.js',
+  'Node.js',
+  'PostgreSQL',
+  'Claude Code',
+];
 
 type Props = {
   yearsOfExperience: number;

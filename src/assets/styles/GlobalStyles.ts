@@ -28,6 +28,10 @@ export const GlobalStyles = createGlobalStyle`
     }
   }
 
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
   html {
     font-size: 16px;
     color-scheme: ${(props) => props.theme.mode};

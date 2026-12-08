@@ -1,6 +1,6 @@
 {
-  "websiteTitle": "Luan Panno | Engenheiro de Software",
-  "websiteDescription": "Engenheiro de Software criando produtos web escaláveis, fluxos de reserva, dashboards e experiências refinadas com React, Next.js, TypeScript e Node.js.",
+  "websiteTitle": "Luan Panno | Engenheiro Full Stack Sênior",
+  "websiteDescription": "Engenheiro Full Stack Sênior criando produtos web com TypeScript, React, Next.js, Node.js e PostgreSQL, com entregas de ponta a ponta usando agentes de IA.",
   "metaAuthor": "Luan Panno",
   "ogImageAlt": "Foto de perfil de Luan Panno",
   "skipToContent": "Pular para o conteúdo principal",
@@ -12,10 +12,10 @@
   "switchToPortuguese": "Português",
   "enableDarkMode": "Mudar para o tema escuro",
   "enableLightMode": "Mudar para o tema claro",
-  "homeJob": "Engenheiro de Software",
-  "homeLead": "Criando produtos web escaláveis e experiências de usuário refinadas e confiáveis.",
+  "homeJob": "Engenheiro Full Stack Sênior",
+  "homeLead": "Construo produtos web de ponta a ponta, do banco de dados a interfaces acessíveis, com agentes de IA no fluxo.",
   "homeLocation": "Rio de Janeiro, Brasil",
-  "homeDescription": "Engenheiro de Software com {{years}} anos de experiência na criação de produtos web escaláveis e na transformação de objetivos de produto em experiências de usuário refinadas e confiáveis. Atualmente trabalho na LovelyStay, em Portugal, desenvolvendo experiências front-end guiadas por necessidades reais de negócio e de clientes.",
+  "homeDescription": "Engenheiro de software full stack com {{years}} anos de experiência em aplicações web escaláveis e de alto impacto com TypeScript, React, Next.js, Node.js e PostgreSQL. Tenho foco em arquitetura, qualidade de código e interfaces acessíveis, e experiência em projetos internacionais e liderança técnica, colaborando com times multidisciplinares. Hoje entrego funcionalidades de ponta a ponta com agentes de IA, da especificação aos testes.",
   "homeDegree": "Bacharel em Ciência da Computação",
   "profileImageAlt": "Retrato de Luan Panno",
   "linksLabel": "Perfis e contato",
@@ -24,22 +24,11 @@
   "opensInNewTab": " (abre em uma nova aba)",
   "titleAbout": "Sobre",
   "aboutCurrently": "Atualmente",
-  "aboutCurrentlyValue": "Engenheiro de Software na LovelyStay",
+  "aboutCurrentlyValue": "Engenheiro de Software Full Stack na LovelyStay",
   "aboutBasedIn": "Moro em",
   "aboutEducation": "Formação",
   "aboutStack": "Tecnologias",
   "titleWork": "Projetos selecionados",
-  "projectKindCode": "Código",
-  "projectKindLive": "Site",
-  "projectElenaJoy": "Elena Joy",
-  "projectSpotify": "Spotify",
-  "projectDevRadar": "Dev Radar",
-  "projectEcoleta": "Ecoleta",
-  "projectMovieSearch": "Busca de Filmes",
-  "projectGoogleDocsClone": "Clone do Google Docs",
-  "projectCryptotracker": "Rastreador de Criptomoedas",
-  "projectShoppingCart": "Carrinho de Compras",
-  "projectGithubSearch": "Busca no GitHub",
   "titleContact": "Contato",
   "contactLead": "Se você está contratando ou construindo algo ambicioso, vou adorar conversar. O e-mail é o jeito mais rápido de falar comigo.",
   "copyEmail": "Copiar",
@@ -69,5 +58,105 @@
   "localTime": "{{time}} no Rio de Janeiro",
   "notFoundTitle": "Página não encontrada",
   "notFoundDescription": "A página que você procura não existe ou mudou de endereço.",
-  "notFoundBack": "Ir para a página inicial"
+  "notFoundBack": "Ir para a página inicial",
+  "navExperience": "Experiência",
+  "titleExperience": "Experiência",
+  "expLovelyStayRole": "Engenheiro de Software Full Stack",
+  "expLovelyStayPeriod": "dez 2021 – atual",
+  "expLovelyStayLocation": "Portugal (remoto, do Brasil)",
+  "expLovelyStayAbout": "Gestora de aluguel de temporada com mais de 1.500 imóveis em Portugal.",
+  "expLovelyStayHighlights": [
+    "Construí e evoluí mais de 50 módulos da dashboard de operações usada diariamente pela equipe (reservas, financeiro, revenue management, imóveis), do front-end em React/Redux aos serviços em Node.js e ao PostgreSQL.",
+    "Desenvolvi o site público em Next.js: busca, widget de reserva e página do imóvel no novo motor de reservas e, em 2026, transferência bancária, viagens de negócios e serviços extras no checkout.",
+    "Responsável por UI/UX e acessibilidade nas telas do hóspede: layouts mobile, Radix UI e design tokens, ARIA, textos alternativos, rótulos, foco visível e testes role-based.",
+    "Adotei um fluxo com agentes de IA no Claude Code (especificar, delegar, revisar, testar) e criei comandos do time para tratar comentários de PR, testar pull requests e atualizar changelogs.",
+    "Sublíder de um time de 6 engenheiros, liderando a equipe por um período: revisão de código, contratação, onboarding e decisões técnicas."
+  ],
+  "expMetatronRole": "Desenvolvedor Full Stack",
+  "expMetatronPeriod": "ago 2020 – nov 2021",
+  "expMetatronLocation": "Rio de Janeiro, Brasil",
+  "expMetatronHighlights": [
+    "Desenvolvi aplicações web para clientes como TAESA, MODEC, Wilson Sons e Fresenius, em React, TypeScript, Node e .NET.",
+    "Liderei o front-end de uma dashboard para um cliente offshore, com um time de mais de 4 desenvolvedores."
+  ],
+  "expEliteRole": "Desenvolvedor Full Stack (Freelancer)",
+  "expElitePeriod": "set 2020 – jan 2021",
+  "expEliteLocation": "Estados Unidos (remoto)",
+  "expEliteHighlights": [
+    "Desenvolvi um painel administrativo para aulas e reservas de academia, com pagamentos (Square), em Node.js e React."
+  ],
+  "projectOpenDetails": "Ver detalhes",
+  "projectClose": "Fechar",
+  "projectStack": "Tecnologias",
+  "projectYear": "Ano",
+  "projectStatus": "Status",
+  "projectLinkCode": "Código-fonte",
+  "projectLinkLive": "Ver site",
+  "projectPrivateCode": "O código-fonte é privado.",
+  "projectKaplowSummary": "Leitor de quadrinhos para celulares, tablets e dobráveis Android",
+  "projectKaplowDescription": "Um app Android nativo para ler os quadrinhos que já estão no seu aparelho, com site próprio. Projeto solo feito dirigindo agentes de IA (Claude Code e Codex), desenvolvido e testado em um celular dobrável.",
+  "projectKaplowHighlights": [
+    "Lê CBZ, CBR, CB7, PDF, EPUB e pastas de imagens, com biblioteca organizada por série e progresso de leitura em todo lugar.",
+    "Se adapta à tela: uma página no celular, páginas duplas no tablet e troca ao vivo nos dobráveis quando abrem. A animação de virar a página é escrita em shaders AGSL.",
+    "Um repositório compartilhado guarda o roadmap, o design system e as skills do Claude Code que os repositórios do app e do site usam.",
+    "Sem contas, analytics ou anúncios. Em inglês e português do Brasil."
+  ],
+  "projectKaplowStatus": "Versão 0.8.2, em preparação para a Google Play",
+  "projectOriaSummary": "App de lembretes organizado por prazos e tarefas recorrentes",
+  "projectOriaDescription": "Um app full stack de lembretes para reuniões, contas, remédios, manutenção do carro e tudo que se repete: um painel tranquilo que mostra o que vence, o que está atrasado e o que vem depois. Monorepo com app web e API REST, feito com Claude Code e Codex.",
+  "projectOriaHighlights": [
+    "Lembretes únicos e recorrentes (diários, semanais, mensais, anuais ou a cada n horas), com prazos que ficam âmbar quando estão perto e vermelhos quando atrasam.",
+    "API REST em Express com autenticação JWT, dados por usuário, filtros, soft delete e documentação OpenAPI, sobre PostgreSQL com migrações no Drizzle ORM.",
+    "App web em Next.js com visualização em lista e grade, filtros e categorias próprias com ícones e cores, em inglês e português do Brasil.",
+    "Testado com Vitest, React Testing Library e Supertest."
+  ],
+  "projectOriaStatus": "Em desenvolvimento",
+  "projectMopSummary": "Desinstalador e limpador de disco open source para macOS",
+  "projectMopDescription": "Um app gratuito e open source (MIT) para macOS que remove apps junto com os arquivos que eles deixam para trás e libera espaço em disco. Feito com Claude Code e Codex.",
+  "projectMopHighlights": [
+    "Desinstala apps com seus arquivos de suporte, caches, preferências, containers e launch agents.",
+    "Limpa caches, logs, DerivedData do Xcode e caches de gerenciadores de pacotes, e encontra arquivos grandes, antigos e duplicados.",
+    "Seguro por padrão: nada é apagado de forma definitiva, cada item é revisado antes da remoção e as pastas do sistema ficam sempre protegidas."
+  ],
+  "projectMopStatus": "Versão 0.2.0 lançada",
+  "projectGingerbrewSummary": "App de barra de menus para gerenciar o Homebrew no macOS",
+  "projectGingerbrewDescription": "Um app nativo e minimalista na barra de menus para buscar, instalar, atualizar e remover pacotes do Homebrew. Open source (MIT), feito com Claude Code e Codex.",
+  "projectGingerbrewHighlights": [
+    "Apps e fórmulas em uma só lista, com as dependências agrupadas à parte.",
+    "Pacotes desatualizados no topo, contador de atualizações no ícone da barra de menus e Upgrade All.",
+    "Busca em todo o catálogo do Homebrew, detalhes dos pacotes e remoção completa."
+  ],
+  "projectGingerbrewStatus": "Versão 0.1.1 lançada",
+  "projectPublicCutSummary": "Acervo bilíngue de filmes em domínio público",
+  "projectPublicCutDescription": "Um acervo open source de cinema em domínio público com olhar editorial: uma seleção de filmes com contexto sobre movimentos e diretores, em inglês e português.",
+  "projectPublicCutHighlights": [
+    "Coleção com busca e filtros, que ficam salvos na URL.",
+    "Seções de movimentos e diretores ligadas aos filmes do acervo.",
+    "Conteúdo estático traduzido, com um CMS planejado para o trabalho editorial."
+  ],
+  "projectPublicCutStatus": "Protótipo funcional",
+  "projectRoadmapsSummary": "Roadmaps de estudo interativos com acompanhamento de progresso",
+  "projectRoadmapsDescription": "Quatro roadmaps de estudo interativos em um único arquivo HTML, gerados com o Claude Code a partir da minha experiência: Full Stack de pleno a sênior, Programação Low-Level, IA para Devs e UI/UX Design.",
+  "projectRoadmapsHighlights": [
+    "55 fases e cerca de 1.700 itens para marcar como concluídos.",
+    "O progresso fica salvo no navegador, sem precisar de conta.",
+    "Gerado inteiramente com o Claude Code, como o README diz abertamente."
+  ],
+  "projectRoadmapsStatus": "No ar",
+  "projectGithubSearchSummary": "Desafio de front-end para a LovelyStay",
+  "projectGithubSearchDescription": "Meu desafio de front-end para a LovelyStay: um app em React e TypeScript que busca usuários do GitHub pela API do GitHub e lista os repositórios deles.",
+  "projectGithubSearchHighlights": [
+    "Página inicial com busca de usuários e página de perfil com a lista de repositórios.",
+    "Scroll infinito, estados de carregamento e mensagens de erro.",
+    "Testes end-to-end com Cypress e deploy contínuo na Netlify."
+  ],
+  "projectGithubSearchStatus": "No ar",
+  "projectGoogleDocsSummary": "Editor de texto colaborativo em tempo real",
+  "projectGoogleDocsDescription": "Um projeto de estudo feito seguindo um tutorial do Web Dev Simplified: um editor de documentos em que várias pessoas editam o mesmo documento ao mesmo tempo.",
+  "projectGoogleDocsHighlights": [
+    "Sincronização em tempo real entre editores com Socket.io.",
+    "Documentos salvos automaticamente no MongoDB.",
+    "Edição de texto rico com Quill."
+  ],
+  "projectGoogleDocsStatus": "Projeto de estudo"
 }

@@ -1,78 +1,110 @@
-export type Project = {
-  id: string;
-  imageUrl: string;
-  name: string;
-  stack: string[];
-  link: string;
+export type ProjectLink = {
+  kind: 'code' | 'live';
+  href: string;
 };
 
-const projectsHost = 'https://luanpanno-projetos.netlify.app/projetos';
+export type Project = {
+  id: string;
+  // Prefix of the i18n keys: `project${key}Summary`, `Description`,
+  // `Highlights` (array) and `Status`.
+  key: string;
+  name: string;
+  year: string;
+  imageUrl: string;
+  stack: string[];
+  links: ProjectLink[];
+};
+
+const github = 'https://github.com/luanpanno';
 
 export const projects: Project[] = [
   {
-    id: 'google-docs-clone',
-    imageUrl: '/images/projects/google-docs-clone.webp',
-    name: 'projectGoogleDocsClone',
-    stack: ['Node.js', 'Socket.io', 'MongoDB', 'React', 'Quill'],
-    link: 'https://github.com/luanpanno/google-docs-clone',
+    id: 'kaplow',
+    key: 'Kaplow',
+    name: 'Kaplow',
+    year: '2026',
+    imageUrl: '/images/projects/kaplow.webp',
+    stack: ['Kotlin', 'Jetpack Compose', 'Next.js', 'GitHub Actions'],
+    links: [],
   },
   {
-    id: 'cryptotracker',
-    imageUrl: '/images/projects/cryptotracker.webp',
-    name: 'projectCryptotracker',
-    stack: ['Next.js'],
-    link: 'https://github.com/luanpanno/cryptotracker-next',
+    id: 'oria',
+    key: 'Oria',
+    name: 'Oria',
+    year: '2026',
+    imageUrl: '/images/projects/oria.webp',
+    stack: [
+      'Next.js',
+      'TypeScript',
+      'Express',
+      'PostgreSQL',
+      'Drizzle ORM',
+      'Turborepo',
+      'Vitest',
+    ],
+    links: [{ kind: 'code', href: `${github}/oria` }],
   },
   {
-    id: 'shopping-cart',
-    imageUrl: '/images/projects/shopping-cart.webp',
-    name: 'projectShoppingCart',
-    stack: ['React', 'TypeScript'],
-    link: 'https://shopping-cart-lp.netlify.app/',
+    id: 'mop',
+    key: 'Mop',
+    name: 'Mop',
+    year: '2026',
+    imageUrl: '/images/projects/mop.webp',
+    stack: ['Swift', 'SwiftUI', 'GitHub Actions'],
+    links: [{ kind: 'code', href: `${github}/mop` }],
+  },
+  {
+    id: 'gingerbrew',
+    key: 'Gingerbrew',
+    name: 'Gingerbrew',
+    year: '2026',
+    imageUrl: '/images/projects/gingerbrew.webp',
+    stack: ['Swift', 'SwiftUI', 'Homebrew', 'GitHub Actions'],
+    links: [{ kind: 'code', href: `${github}/gingerbrew` }],
+  },
+  {
+    id: 'the-public-cut',
+    key: 'PublicCut',
+    name: 'The Public Cut',
+    year: '2026',
+    imageUrl: '/images/projects/the-public-cut.webp',
+    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
+    links: [
+      { kind: 'live', href: 'https://thepubliccut.com/en' },
+      { kind: 'code', href: `${github}/the-public-cut` },
+    ],
+  },
+  {
+    id: 'roadmaps',
+    key: 'Roadmaps',
+    name: 'Dev Roadmaps',
+    year: '2026',
+    imageUrl: '/images/projects/roadmaps.webp',
+    stack: ['HTML', 'CSS', 'JavaScript', 'Claude Code'],
+    links: [
+      { kind: 'live', href: 'https://luanpanno-roadmaps.netlify.app/' },
+      { kind: 'code', href: `${github}/roadmaps` },
+    ],
   },
   {
     id: 'github-search',
+    key: 'GithubSearch',
+    name: 'GitHub Search',
+    year: '2021',
     imageUrl: '/images/projects/github-search.webp',
-    name: 'projectGithubSearch',
-    stack: ['React', 'TypeScript'],
-    link: 'https://github-search-lp.netlify.app/',
+    stack: ['React', 'TypeScript', 'styled-components', 'Cypress'],
+    links: [
+      { kind: 'live', href: 'https://github-search-lp.netlify.app/' },
+      { kind: 'code', href: `${github}/react-github-search` },
+    ],
   },
   {
-    id: 'dev-radar',
-    imageUrl: '/images/projects/dev-radar.webp',
-    name: 'projectDevRadar',
-    stack: ['Node.js', 'React', 'React Native'],
-    link: 'https://github.com/luanpanno/rocketseat-omnistack-10',
-  },
-  {
-    id: 'ecoleta',
-    imageUrl: '/images/projects/ecoleta.webp',
-    name: 'projectEcoleta',
-    stack: ['Node.js', 'React', 'React Native'],
-    link: 'https://github.com/luanpanno/nlw-rocketseat-1',
-  },
-  {
-    id: 'movie-search',
-    imageUrl: '/images/projects/movie-search.webp',
-    name: 'projectMovieSearch',
-    stack: ['React'],
-    link: 'https://github.com/luanpanno/movie-search',
-  },
-  {
-    id: 'spotify',
-    imageUrl: '/images/projects/spotify.webp',
-    name: 'projectSpotify',
-    stack: ['HTML', 'CSS', 'Bootstrap'],
-    link: `${projectsHost}/spotify/index.html`,
-  },
-  {
-    id: 'elena-joy',
-    imageUrl: '/images/projects/elena-joy.webp',
-    name: 'projectElenaJoy',
-    stack: ['HTML', 'CSS'],
-    link: `${projectsHost}/elena-joy/index.html`,
+    id: 'google-docs-clone',
+    key: 'GoogleDocs',
+    name: 'Google Docs Clone',
+    year: '2021',
+    imageUrl: '/images/projects/google-docs-clone.webp',
+    stack: ['Node.js', 'Socket.io', 'MongoDB', 'React', 'Quill'],
+    links: [{ kind: 'code', href: `${github}/google-docs-clone` }],
   },
 ];
-
-export const isSourceCode = (link: string) =>
-  new URL(link).hostname === 'github.com';

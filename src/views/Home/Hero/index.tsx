@@ -1,12 +1,14 @@
 import { useTranslation } from 'next-i18next';
 import Image from 'next/image';
+import { useRouter } from 'next/router';
 
-import { links } from '@utils/links';
+import { getResumeUrl, links } from '@utils/links';
 
 import { Container, Identity, Lead, Links } from './styles';
 
 const Hero = () => {
   const { t } = useTranslation('common');
+  const { locale = 'en' } = useRouter();
 
   return (
     <Container aria-labelledby="hero-heading">
@@ -44,7 +46,11 @@ const Hero = () => {
           </a>
         </li>
         <li>
-          <a href={links.resume} target="_blank" rel="noopener noreferrer">
+          <a
+            href={getResumeUrl(locale)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             {t('linkResume')}
             <span className="visually-hidden">{t('opensInNewTab')}</span>
           </a>

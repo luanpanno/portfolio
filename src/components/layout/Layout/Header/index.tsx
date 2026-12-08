@@ -13,6 +13,9 @@ const Header = () => {
       <Nav aria-label={t('mainNavigation')}>
         <ul>
           <li>
+            <a href="#experience">{t('navExperience')}</a>
+          </li>
+          <li>
             <a href="#work">{t('navWork')}</a>
           </li>
           <li>

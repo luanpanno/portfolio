@@ -1,56 +1,68 @@
 import { useTranslation } from 'next-i18next';
 import Image from 'next/image';
-import { useRouter } from 'next/router';
+import { useRef, useState } from 'react';
 
 import Section from '@components/Section';
 
-import { isSourceCode, projects } from './projects';
+import ProjectDialog from './ProjectDialog';
+import { Project, projects } from './projects';
 import { List, Row } from './styles';
 
 const Work = () => {
   const { t } = useTranslation('common');
-  const { locale = 'en' } = useRouter();
-  const listFormat = new Intl.ListFormat(locale, { type: 'conjunction' });
+  const [selected, setSelected] = useState<Project | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+
+  const handleOpen = (
+    project: Project,
+    event: React.MouseEvent<HTMLButtonElement>,
+  ) => {
+    triggerRef.current = event.currentTarget;
+    setSelected(project);
+  };
+
+  const handleClose = () => {
+    setSelected(null);
+    triggerRef.current?.focus();
+  };
 
   return (
     <Section id="work" title={t('titleWork')}>
       <List>
-        {projects.map((project) => {
-          const name = t(project.name);
-          const kind = isSourceCode(project.link)
-            ? t('projectKindCode')
-            : t('projectKindLive');
-
-          return (
-            <li key={project.id}>
-              <Row
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Image
-                  src={project.imageUrl}
-                  alt=""
-                  width={160}
-                  height={100}
-                  sizes="80px"
-                  quality={70}
-                />
-                <span className="text">
-                  <span className="name">{name}</span>
-                  <span className="stack">
-                    {listFormat.format(project.stack)}
-                  </span>
+        {projects.map((project) => (
+          <li key={project.id}>
+            <Row
+              type="button"
+              aria-haspopup="dialog"
+              onClick={(event) => handleOpen(project, event)}
+            >
+              <Image
+                src={project.imageUrl}
+                alt=""
+                width={160}
+                height={100}
+                sizes="80px"
+                quality={70}
+              />
+              <span className="text">
+                <span className="name">{project.name}</span>
+                <span className="summary">
+                  {t(`project${project.key}Summary`)}
                 </span>
-                <span className="kind">
-                  {kind}
-                  <span className="visually-hidden">{t('opensInNewTab')}</span>
+              </span>
+              <span className="year">
+                {project.year}
+                <span className="visually-hidden">
+                  {', '}
+                  {t('projectOpenDetails')}
                 </span>
-              </Row>
-            </li>
-          );
-        })}
+              </span>
+            </Row>
+          </li>
+        ))}
       </List>
+
+      <ProjectDialog project={selected} onClose={handleClose} />
     </Section>
   );
 };

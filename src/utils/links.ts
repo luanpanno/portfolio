@@ -2,7 +2,11 @@ export const links = {
   email: 'luanpanno@gmail.com',
   linkedin: 'https://www.linkedin.com/in/luanpanno',
   github: 'https://github.com/luanpanno',
-  resume:
-    // eslint-disable-next-line max-len
-    'https://docs.google.com/document/d/1tHqI4b59Vd-MK_ayUIlvYxXfJVbmzWAnXDkun5ox2LE/edit?usp=sharing',
+  resume: {
+    en: '/resume/luan-panno-resume-en.pdf',
+    pt: '/resume/luan-panno-curriculo-pt.pdf',
+  },
 };
+
+export const getResumeUrl = (locale: string) =>
+  locale === 'pt' ? links.resume.pt : links.resume.en;

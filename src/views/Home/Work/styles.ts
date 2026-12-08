@@ -9,8 +9,11 @@ export const List = styled.ul`
   }
 `;
 
-export const Row = styled.a`
+export const Row = styled.button`
   display: grid;
+  width: 100%;
+  text-align: left;
+  font: inherit;
   grid-template-columns: 80px minmax(0, 1fr) auto;
   align-items: center;
   gap: 16px;
@@ -38,13 +41,14 @@ export const Row = styled.a`
     font-weight: 500;
   }
 
-  .stack,
-  .kind {
+  .summary,
+  .year {
     color: ${(props) => props.theme.colors.muted};
     font-size: 0.875rem;
   }
 
-  .kind {
+  .year {
+    font-variant-numeric: tabular-nums;
     transition: color 0.15s ease;
   }
 
@@ -55,7 +59,7 @@ export const Row = styled.a`
       text-underline-offset: 4px;
     }
 
-    &:hover .kind {
+    &:hover .year {
       color: ${(props) => props.theme.colors.text};
     }
   }
