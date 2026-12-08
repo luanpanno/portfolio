@@ -42,7 +42,7 @@ export const projects: Project[] = [
       'Turborepo',
       'Vitest',
     ],
-    links: [{ kind: 'code', href: `${github}/oria` }],
+    links: [],
   },
   {
     id: 'mop',
