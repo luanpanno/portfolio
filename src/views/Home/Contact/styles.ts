@@ -27,6 +27,9 @@ export const Email = styled.div`
   }
 
   button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     min-height: 32px;
     padding: 0 12px;
     border: 1px solid ${(props) => props.theme.colors.border};

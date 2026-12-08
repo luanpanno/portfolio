@@ -3,6 +3,8 @@ import Image from 'next/image';
 import { useRouter } from 'next/router';
 import { useEffect, useRef } from 'react';
 
+import { CodeIcon, GlobeIcon, LockIcon, XIcon } from '@components/Icons';
+
 import { Project } from '../projects';
 import { Container, Details, Header, Links } from './styles';
 
@@ -53,6 +55,7 @@ const ProjectDialog: React.FC<Props> = ({ project, onClose }) => {
               <p>{t(`project${project.key}Summary`)}</p>
             </div>
             <button type="button" onClick={close}>
+              <XIcon />
               {t('projectClose')}
             </button>
           </Header>
@@ -94,6 +97,7 @@ const ProjectDialog: React.FC<Props> = ({ project, onClose }) => {
               {project.links.map((link) => (
                 <li key={link.href}>
                   <a href={link.href} target="_blank" rel="noopener noreferrer">
+                    {link.kind === 'code' ? <CodeIcon /> : <GlobeIcon />}
                     {link.kind === 'code'
                       ? t('projectLinkCode')
                       : t('projectLinkLive')}
@@ -105,7 +109,10 @@ const ProjectDialog: React.FC<Props> = ({ project, onClose }) => {
               ))}
             </Links>
           ) : (
-            <p className="private">{t('projectPrivateCode')}</p>
+            <p className="private">
+              <LockIcon />
+              {t('projectPrivateCode')}
+            </p>
           )}
         </div>
       )}

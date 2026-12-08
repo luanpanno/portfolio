@@ -2,6 +2,13 @@ import { useTranslation } from 'next-i18next';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
 
+import {
+  FileTextIcon,
+  GitHubIcon,
+  LinkedInIcon,
+  MailIcon,
+} from '@components/Icons';
+
 import { getResumeUrl, links } from '@utils/links';
 
 import { Container, Identity, Lead, Links } from './styles';
@@ -31,16 +38,21 @@ const Hero = () => {
 
       <Links aria-label={t('linksLabel')}>
         <li>
-          <a href={`mailto:${links.email}`}>{t('linkEmail')}</a>
+          <a href={`mailto:${links.email}`}>
+            <MailIcon />
+            {t('linkEmail')}
+          </a>
         </li>
         <li>
           <a href={links.linkedin} target="_blank" rel="noopener noreferrer">
+            <LinkedInIcon />
             LinkedIn
             <span className="visually-hidden">{t('opensInNewTab')}</span>
           </a>
         </li>
         <li>
           <a href={links.github} target="_blank" rel="noopener noreferrer">
+            <GitHubIcon />
             GitHub
             <span className="visually-hidden">{t('opensInNewTab')}</span>
           </a>
@@ -51,6 +63,7 @@ const Hero = () => {
             target="_blank"
             rel="noopener noreferrer"
           >
+            <FileTextIcon />
             {t('linkResume')}
             <span className="visually-hidden">{t('opensInNewTab')}</span>
           </a>

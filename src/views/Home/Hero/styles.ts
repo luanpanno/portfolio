@@ -47,7 +47,9 @@ export const Links = styled.ul`
   list-style: none;
 
   a {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     padding: 4px 0;
     text-decoration: underline;
     text-decoration-color: ${(props) => props.theme.colors.borderStrong};
@@ -58,5 +60,10 @@ export const Links = styled.ul`
 
   a:hover {
     text-decoration-color: currentColor;
+  }
+
+  svg {
+    flex-shrink: 0;
+    color: ${(props) => props.theme.colors.muted};
   }
 `;

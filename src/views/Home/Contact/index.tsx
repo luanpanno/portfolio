@@ -1,6 +1,7 @@
 import { useTranslation } from 'next-i18next';
 import { useEffect, useRef, useState } from 'react';
 
+import { CheckIcon, CopyIcon } from '@components/Icons';
 import Section from '@components/Section';
 
 import { links } from '@utils/links';
@@ -45,6 +46,7 @@ const Contact = () => {
       <Email>
         <a href={`mailto:${links.email}`}>{links.email}</a>
         <button type="button" onClick={copyEmail}>
+          {isCopied ? <CheckIcon /> : <CopyIcon />}
           {isCopied ? t('emailCopied') : t('copyEmail')}
         </button>
         <span className="visually-hidden" role="status">

@@ -61,6 +61,9 @@ export const Container = styled.dialog`
   }
 
   .private {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     color: ${(props) => props.theme.colors.muted};
     font-size: 0.9375rem;
   }
@@ -88,6 +91,9 @@ export const Header = styled.header`
   }
 
   button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     flex-shrink: 0;
     min-height: 32px;
     padding: 0 12px;
@@ -139,7 +145,9 @@ export const Links = styled.ul`
   list-style: none;
 
   a {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     padding: 4px 0;
     text-decoration: underline;
     text-decoration-color: ${(props) => props.theme.colors.borderStrong};

@@ -1,5 +1,6 @@
 import { useTranslation } from 'next-i18next';
 
+import { ArrowUpRightIcon } from '@components/Icons';
 import Section from '@components/Section';
 
 import { Job, List } from './styles';
@@ -52,6 +53,7 @@ const Experience = () => {
                   {job.url ? (
                     <a href={job.url} target="_blank" rel="noopener noreferrer">
                       {job.company}
+                      <ArrowUpRightIcon className="external" />
                       <span className="visually-hidden">
                         {t('opensInNewTab')}
                       </span>

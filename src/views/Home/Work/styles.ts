@@ -48,8 +48,15 @@ export const Row = styled.button`
   }
 
   .year {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
     font-variant-numeric: tabular-nums;
     transition: color 0.15s ease;
+  }
+
+  .year svg {
+    transition: transform 0.15s ease;
   }
 
   @media (hover: hover) {
@@ -61,6 +68,10 @@ export const Row = styled.button`
 
     &:hover .year {
       color: ${(props) => props.theme.colors.text};
+    }
+
+    &:hover .year svg {
+      transform: translateX(2px);
     }
   }
 

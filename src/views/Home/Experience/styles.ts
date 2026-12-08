@@ -27,6 +27,14 @@ export const Job = styled.li`
     text-decoration-color: currentColor;
   }
 
+  h3 .external {
+    display: inline-block;
+    margin-left: 2px;
+    font-size: 0.875em;
+    vertical-align: -0.05em;
+    color: ${(props) => props.theme.colors.muted};
+  }
+
   .meta,
   .about {
     color: ${(props) => props.theme.colors.muted};

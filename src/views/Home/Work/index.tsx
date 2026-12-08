@@ -2,6 +2,7 @@ import { useTranslation } from 'next-i18next';
 import Image from 'next/image';
 import { useRef, useState } from 'react';
 
+import { ChevronRightIcon } from '@components/Icons';
 import Section from '@components/Section';
 
 import ProjectDialog from './ProjectDialog';
@@ -56,6 +57,7 @@ const Work = () => {
                   {', '}
                   {t('projectOpenDetails')}
                 </span>
+                <ChevronRightIcon />
               </span>
             </Row>
           </li>
