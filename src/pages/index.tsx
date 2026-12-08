@@ -86,7 +86,9 @@ const Home: NextPage<Props> = ({ yearsOfExperience }) => {
         <meta name="twitter:image:alt" content={t('ogImageAlt')} />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
+          }}
         />
       </Head>
       <Layout>
