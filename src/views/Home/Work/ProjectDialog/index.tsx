@@ -1,9 +1,10 @@
 import { useTranslation } from 'next-i18next';
 import Image from 'next/image';
-import { useRouter } from 'next/router';
 import { useEffect, useRef } from 'react';
 
 import { CodeIcon, GlobeIcon, LockIcon, XIcon } from '@components/Icons';
+
+import { useLocale } from '@hooks/useLocale';
 
 import { Project } from '../projects';
 import { Container, Details, Header, Links } from './styles';
@@ -15,7 +16,7 @@ type Props = {
 
 const ProjectDialog: React.FC<Props> = ({ project, onClose }) => {
   const { t } = useTranslation('common');
-  const { locale = 'en' } = useRouter();
+  const locale = useLocale();
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {

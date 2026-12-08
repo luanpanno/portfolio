@@ -3,6 +3,7 @@ import { appWithTranslation, useTranslation } from 'next-i18next';
 import type { AppProps } from 'next/app';
 import Head from 'next/head';
 import Script from 'next/script';
+import { useEffect } from 'react';
 import '@fontsource-variable/geist/wght.css';
 import { ThemeProvider as StyledThemeProvider } from 'styled-components';
 
@@ -15,6 +16,8 @@ import {
   useCookieConsent,
 } from '@contexts/CookieConsentContext';
 import { ThemeProvider, useTheme } from '@contexts/ThemeContext';
+
+import { useLocale } from '@hooks/useLocale';
 
 import { env } from '@utils/env';
 
@@ -61,6 +64,13 @@ const AnalyticsScripts = () => {
 const AppShell = ({ Component, pageProps }: AppProps) => {
   const { theme } = useTheme();
   const { t } = useTranslation('common');
+  const locale = useLocale();
+
+  // _document sets <html lang> only on the first load. The language switch
+  // navigates on the client, so keep the attribute in sync here.
+  useEffect(() => {
+    document.documentElement.lang = locale === 'pt' ? 'pt-BR' : 'en';
+  }, [locale]);
 
   return (
     <StyledThemeProvider theme={theme}>

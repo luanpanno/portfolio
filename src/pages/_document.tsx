@@ -41,8 +41,11 @@ export default class MyDocument extends Document {
   }
 
   render(): React.ReactElement {
+    // No Next.js i18n router in a static export: read the locale that
+    // getStaticProps loaded the translations for.
     const currentLocale =
-      this.props.__NEXT_DATA__.locale || i18nextConfig.i18n.defaultLocale;
+      this.props.__NEXT_DATA__.props?.pageProps?._nextI18Next?.initialLocale ||
+      i18nextConfig.i18n.defaultLocale;
 
     return (
       <Html

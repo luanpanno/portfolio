@@ -1,8 +1,9 @@
 import { useTranslation } from 'next-i18next';
-import { useRouter } from 'next/router';
 
 import { ArrowUpRightIcon } from '@components/Icons';
 import Section from '@components/Section';
+
+import { useLocale } from '@hooks/useLocale';
 
 import { Job, List } from './styles';
 
@@ -49,7 +50,7 @@ const jobs: JobItem[] = [
 
 const Experience = () => {
   const { t } = useTranslation('common');
-  const { locale = 'en' } = useRouter();
+  const locale = useLocale();
   const listFormat = new Intl.ListFormat(locale, { type: 'conjunction' });
 
   return (

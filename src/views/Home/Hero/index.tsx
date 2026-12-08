@@ -1,6 +1,5 @@
 import { useTranslation } from 'next-i18next';
 import Image from 'next/image';
-import { useRouter } from 'next/router';
 
 import {
   ArrowRightIcon,
@@ -11,13 +10,15 @@ import {
   MapPinIcon,
 } from '@components/Icons';
 
+import { useLocale } from '@hooks/useLocale';
+
 import { getResumeUrl, links } from '@utils/links';
 
 import { Actions, Container, Identity, Lead, Links } from './styles';
 
 const Hero = () => {
   const { t } = useTranslation('common');
-  const { locale = 'en' } = useRouter();
+  const locale = useLocale();
 
   return (
     <Container aria-labelledby="hero-heading">

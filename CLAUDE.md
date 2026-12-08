@@ -2,13 +2,17 @@
 
 Personal portfolio for Luan Panno (https://www.luanpanno.dev). Frontend only:
 there is no backend, database, or API route. It is a single landing page
-(Hero → Projects → Contact) plus a 404 page, deployed on Netlify.
+(Hero → Projects → Contact) plus a 404 page, deployed on Netlify as a
+**static export** (`output: 'export'`, built to `out/`, no server function).
 
 ## Stack
 
 - Next.js 16, **Pages Router** (`src/pages`), React 19, TypeScript (`strict: false`)
 - styled-components 6, compiled by the Next.js compiler (`compiler.styledComponents`)
-- next-i18next: locales `en` (default) and `pt`. Translations are in `public/locales/{en,pt}/common.json`
+- next-i18next: locales `en` (default) and `pt`. Translations are in `public/locales/{en,pt}/common.json`.
+  Next.js i18n routing is off (it does not work with a static export): `src/pages/index.tsx` is English,
+  `src/pages/pt/index.tsx` is Portuguese, and both render `@views/HomePage`. Read the locale with
+  `useLocale()` from `@hooks/useLocale`, never `useRouter().locale` (it is undefined)
 - One self-hosted font: Geist Variable (`@fontsource-variable/geist`, `--font-sans`)
 - Yarn Classic 1.x, Node 20+
 
@@ -26,7 +30,10 @@ There is no test suite. Run lint, type check, and build to verify a change.
 
 ## Layout
 
-- `src/pages`: routes, `<Head>` SEO metadata, `getStaticProps` with `serverSideTranslations`
+- `src/pages`: routes and `getStaticProps` with `getTranslationProps(locale)` from `@utils/i18n`
+- `src/views/HomePage`: the home page component (`<Head>` SEO metadata, JSON-LD), shared by `/` and `/pt`
+- `netlify.toml`: build settings, security and cache headers, and the `/` → `/pt` redirect for
+  Portuguese browsers. There is no `headers()` or middleware in Next.js
 - `src/views/Home/*`: page sections (Hero, About, Work, Contact). Each one is a folder with `index.tsx` and `styles.ts`
 - `src/components/*`: shared UI (Section, Input, LanguageSwitch, ThemeToggle, LocalTime, CookieConsent, layout/Layout)
 - `src/contexts`: ThemeContext (light/dark: stored choice, otherwise dark) and CookieConsentContext
@@ -47,6 +54,9 @@ There is no test suite. Run lint, type check, and build to verify a change.
 - Analytics (Hotjar and Clarity) load only when their env vars are set **and** the visitor has given cookie consent. Keep it that way
 
 ## Gotchas
+
+- Images use a custom loader (`src/utils/imageLoader.ts`) that points to Netlify Image CDN
+  (`/.netlify/images`) in production builds. A local `yarn build` therefore shows no images unless it is served by `netlify dev`
 
 - `next-env.d.ts` is rewritten by `next dev`/`next build`. Don't commit those changes
 - Dark is the default theme. The stored choice is read on the client, so SSR always renders the dark theme. Avoid layout that depends on the theme during render

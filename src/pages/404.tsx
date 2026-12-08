@@ -1,10 +1,11 @@
 import { useTranslation } from 'next-i18next';
-import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import Head from 'next/head';
 import Link from 'next/link';
 import styled from 'styled-components';
 
 import Layout from '@components/layout/Layout';
+
+import { getTranslationProps } from '@utils/i18n';
 
 const Content = styled.section`
   display: flex;
@@ -45,10 +46,12 @@ const NotFoundPage = () => {
   );
 };
 
-export async function getStaticProps({ locale }: { locale: string }) {
+// Netlify serves this one static page for every missing URL, so it is
+// rendered in the default locale only.
+export async function getStaticProps() {
   return {
     props: {
-      ...(await serverSideTranslations(locale, ['common'])),
+      ...(await getTranslationProps('en')),
     },
   };
 }

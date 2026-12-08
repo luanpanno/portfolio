@@ -1,6 +1,7 @@
 import { useTranslation } from 'next-i18next';
-import { useRouter } from 'next/router';
 import { useSyncExternalStore } from 'react';
+
+import { useLocale } from '@hooks/useLocale';
 
 const TIME_ZONE = 'America/Sao_Paulo';
 const TICK_MS = 15_000;
@@ -18,7 +19,7 @@ const getServerSnapshot = () => null;
 
 const LocalTime = () => {
   const { t } = useTranslation('common');
-  const { locale = 'en' } = useRouter();
+  const locale = useLocale();
   const timestamp = useSyncExternalStore(
     subscribe,
     getSnapshot,

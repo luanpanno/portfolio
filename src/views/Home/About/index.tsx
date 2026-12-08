@@ -1,6 +1,9 @@
 import { useTranslation } from 'next-i18next';
+import { useSyncExternalStore } from 'react';
 
 import Section from '@components/Section';
+
+import { getYearsOfExperience } from '@utils/experience';
 
 import { Details, Text } from './styles';
 
@@ -13,16 +16,25 @@ const stack = [
   'Claude Code',
 ];
 
+const noopSubscribe = () => () => {};
+
 type Props = {
   yearsOfExperience: number;
 };
 
 const About: React.FC<Props> = ({ yearsOfExperience }) => {
   const { t } = useTranslation('common');
+  // The HTML is built once per deploy. Recount in the browser so the number
+  // is right after each August anniversary even without a new deploy.
+  const years = useSyncExternalStore(
+    noopSubscribe,
+    getYearsOfExperience,
+    () => yearsOfExperience,
+  );
 
   return (
     <Section id="about" title={t('titleAbout')}>
-      <Text>{t('homeDescription', { years: yearsOfExperience })}</Text>
+      <Text>{t('homeDescription', { years })}</Text>
 
       <Details>
         <div>
