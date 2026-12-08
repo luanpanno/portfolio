@@ -2,7 +2,7 @@ import { useTranslation } from 'next-i18next';
 
 import Section from '@components/Section';
 
-import { Details, Text } from './styles';
+import { Details, Stats, Text } from './styles';
 
 const stack = [
   'TypeScript',
@@ -22,6 +22,25 @@ const About: React.FC<Props> = ({ yearsOfExperience }) => {
 
   return (
     <Section id="about" title={t('titleAbout')}>
+      <Stats aria-label={t('statsLabel')}>
+        <div>
+          <dt>{t('statYearsLabel')}</dt>
+          <dd>{yearsOfExperience}</dd>
+        </div>
+        <div>
+          <dt>{t('statModulesLabel')}</dt>
+          <dd>50+</dd>
+        </div>
+        <div>
+          <dt>{t('statPropertiesLabel')}</dt>
+          <dd>{t('statPropertiesValue')}</dd>
+        </div>
+        <div>
+          <dt>{t('statTeamLabel')}</dt>
+          <dd>6</dd>
+        </div>
+      </Stats>
+
       <Text>{t('homeDescription', { years: yearsOfExperience })}</Text>
 
       <Details>
