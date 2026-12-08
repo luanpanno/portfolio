@@ -24,7 +24,7 @@ const jobs: JobItem[] = [
   {
     id: 'metatron',
     company: 'Metatron',
-    url: 'https://www.metatron.com.br',
+    url: 'https://metatron.com.br/',
     key: 'Metatron',
   },
   {
