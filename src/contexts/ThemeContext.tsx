@@ -11,7 +11,6 @@ type ThemeContextType = {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 const THEME_STORAGE_KEY = 'theme';
 const THEME_CHANGE_EVENT = 'theme-change';
-const DARK_SCHEME_QUERY = '(prefers-color-scheme: dark)';
 
 const readStoredTheme = () => {
   try {
@@ -23,16 +22,11 @@ const readStoredTheme = () => {
 
 const getStoredTheme = () => {
   if (typeof window === 'undefined') {
-    return 'light';
+    return 'dark';
   }
 
-  const storedTheme = readStoredTheme();
-
-  if (storedTheme === 'dark' || storedTheme === 'light') {
-    return storedTheme;
-  }
-
-  return window.matchMedia(DARK_SCHEME_QUERY).matches ? 'dark' : 'light';
+  // Dark is the default; the visitor's own choice is stored and wins.
+  return readStoredTheme() === 'light' ? 'light' : 'dark';
 };
 
 const subscribeToTheme = (callback: () => void) => {
@@ -41,28 +35,26 @@ const subscribeToTheme = (callback: () => void) => {
   }
 
   const handleChange = () => callback();
-  const mediaQuery = window.matchMedia(DARK_SCHEME_QUERY);
 
   window.addEventListener('storage', handleChange);
   window.addEventListener(THEME_CHANGE_EVENT, handleChange);
-  mediaQuery.addEventListener('change', handleChange);
 
   return () => {
     window.removeEventListener('storage', handleChange);
     window.removeEventListener(THEME_CHANGE_EVENT, handleChange);
-    mediaQuery.removeEventListener('change', handleChange);
   };
 };
 
 const getThemeSnapshot = () => {
   if (typeof window === 'undefined') {
-    return false;
+    return true;
   }
 
   return getStoredTheme() === 'dark';
 };
 
-const getServerThemeSnapshot = () => false;
+// The server has no stored choice, so it renders the default dark theme.
+const getServerThemeSnapshot = () => true;
 
 export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   const isDarkMode = useSyncExternalStore(

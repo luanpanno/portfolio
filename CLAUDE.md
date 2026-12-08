@@ -29,7 +29,7 @@ There is no test suite. Run lint, type check, and build to verify a change.
 - `src/pages`: routes, `<Head>` SEO metadata, `getStaticProps` with `serverSideTranslations`
 - `src/views/Home/*`: page sections (Hero, About, Work, Contact). Each one is a folder with `index.tsx` and `styles.ts`
 - `src/components/*`: shared UI (Section, Input, LanguageSwitch, ThemeToggle, LocalTime, CookieConsent, layout/Layout)
-- `src/contexts`: ThemeContext (light/dark: stored choice, otherwise `prefers-color-scheme`) and CookieConsentContext
+- `src/contexts`: ThemeContext (light/dark: stored choice, otherwise dark) and CookieConsentContext
 - `src/assets/styles`: `theme.ts` (design tokens), `GlobalStyles.ts` (CSS variables, base type, focus ring, reduced motion), `Reset.ts`
 - `src/views/Home/Work/projects.ts`: project data. `name` is an i18n key, `stack` is an array formatted with `Intl.ListFormat`, and images live in `public/images/projects/*.webp`
 - `src/utils/links.ts`: email and profile URLs, shared by the Hero, Contact, and JSON-LD
@@ -49,7 +49,7 @@ There is no test suite. Run lint, type check, and build to verify a change.
 ## Gotchas
 
 - `next-env.d.ts` is rewritten by `next dev`/`next build`. Don't commit those changes
-- The theme is read on the client, so SSR always renders the light theme. Avoid layout that depends on the theme during render
+- Dark is the default theme. The stored choice is read on the client, so SSR always renders the dark theme. Avoid layout that depends on the theme during render
 - `next dev` caches the locale JSON files. Restart it after editing `public/locales/*`
 - `public/sitemap.xml` is hand-maintained. Update `lastmod` when page content changes meaningfully
 - The contact form posts to formsubmit.co, so there is no server code to change
