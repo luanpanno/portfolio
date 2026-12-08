@@ -54,6 +54,12 @@ export const Job = styled.li`
     list-style: disc;
   }
 
+  .stack {
+    margin-top: 12px;
+    color: ${(props) => props.theme.colors.muted};
+    font-size: 0.875rem;
+  }
+
   li::marker {
     color: ${(props) => props.theme.colors.muted};
   }

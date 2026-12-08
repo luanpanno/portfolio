@@ -1,4 +1,5 @@
 import { useTranslation } from 'next-i18next';
+import { useRouter } from 'next/router';
 
 import { ArrowUpRightIcon } from '@components/Icons';
 import Section from '@components/Section';
@@ -10,6 +11,7 @@ type JobItem = {
   company: string;
   url?: string;
   key: string;
+  stack: string[];
   hasAbout?: boolean;
 };
 
@@ -19,6 +21,15 @@ const jobs: JobItem[] = [
     company: 'LovelyStay',
     url: 'https://www.lovelystay.com',
     key: 'LovelyStay',
+    stack: [
+      'React',
+      'Next.js',
+      'TypeScript',
+      'Node.js',
+      'PostgreSQL',
+      'Redis',
+      'Claude Code',
+    ],
     hasAbout: true,
   },
   {
@@ -26,16 +37,20 @@ const jobs: JobItem[] = [
     company: 'Metatron',
     url: 'https://metatron.com.br/',
     key: 'Metatron',
+    stack: ['React', 'TypeScript', 'Node.js', '.NET'],
   },
   {
     id: 'elite-wellness',
     company: 'Elite Wellness Performance and Recovery',
     key: 'Elite',
+    stack: ['Node.js', 'React', 'Square'],
   },
 ];
 
 const Experience = () => {
   const { t } = useTranslation('common');
+  const { locale = 'en' } = useRouter();
+  const listFormat = new Intl.ListFormat(locale, { type: 'conjunction' });
 
   return (
     <Section id="experience" title={t('titleExperience')}>
@@ -76,6 +91,11 @@ const Experience = () => {
                   <li key={item}>{item}</li>
                 ))}
               </ul>
+
+              <p className="stack">
+                <span className="visually-hidden">{t('projectStack')}: </span>
+                {listFormat.format(job.stack)}
+              </p>
             </Job>
           );
         })}
