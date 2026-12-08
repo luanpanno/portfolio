@@ -29,6 +29,13 @@ export const Identity = styled.div`
   p {
     color: ${(props) => props.theme.colors.muted};
   }
+
+  .location {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.875rem;
+  }
 `;
 
 export const Lead = styled.p`
@@ -38,6 +45,60 @@ export const Lead = styled.p`
   line-height: 1.08;
   letter-spacing: -0.035em;
   text-wrap: balance;
+`;
+
+export const Actions = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 8px;
+    font-weight: 500;
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease,
+      opacity 0.15s ease;
+  }
+
+  .primary {
+    background-color: ${(props) => props.theme.colors.text};
+    color: ${(props) => props.theme.colors.background};
+  }
+
+  .primary svg {
+    transition: transform 0.15s ease;
+  }
+
+  .secondary {
+    border: 1px solid ${(props) => props.theme.colors.borderStrong};
+  }
+
+  @media (hover: hover) {
+    .primary:hover {
+      opacity: 0.88;
+    }
+
+    .primary:hover svg {
+      transform: translateX(2px);
+    }
+
+    .secondary:hover {
+      border-color: ${(props) => props.theme.colors.text};
+    }
+  }
+
+  @media screen and (max-width: 480px) {
+    a {
+      flex: 1 1 auto;
+      justify-content: center;
+    }
+  }
 `;
 
 export const Links = styled.ul`

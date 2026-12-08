@@ -3,15 +3,17 @@ import Image from 'next/image';
 import { useRouter } from 'next/router';
 
 import {
+  ArrowRightIcon,
   FileTextIcon,
   GitHubIcon,
   LinkedInIcon,
   MailIcon,
+  MapPinIcon,
 } from '@components/Icons';
 
 import { getResumeUrl, links } from '@utils/links';
 
-import { Container, Identity, Lead, Links } from './styles';
+import { Actions, Container, Identity, Lead, Links } from './styles';
 
 const Hero = () => {
   const { t } = useTranslation('common');
@@ -31,10 +33,31 @@ const Hero = () => {
         <div>
           <h1 id="hero-heading">Luan Panno</h1>
           <p>{t('homeJob')}</p>
+          <p className="location">
+            <MapPinIcon />
+            {t('homeLocationRemote')}
+          </p>
         </div>
       </Identity>
 
       <Lead>{t('homeLead')}</Lead>
+
+      <Actions>
+        <a className="primary" href="#contact">
+          {t('ctaContact')}
+          <ArrowRightIcon />
+        </a>
+        <a
+          className="secondary"
+          href={getResumeUrl(locale)}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <FileTextIcon />
+          {t('ctaResume')}
+          <span className="visually-hidden">{t('opensInNewTab')}</span>
+        </a>
+      </Actions>
 
       <Links aria-label={t('linksLabel')}>
         <li>
@@ -54,17 +77,6 @@ const Hero = () => {
           <a href={links.github} target="_blank" rel="noopener noreferrer">
             <GitHubIcon />
             GitHub
-            <span className="visually-hidden">{t('opensInNewTab')}</span>
-          </a>
-        </li>
-        <li>
-          <a
-            href={getResumeUrl(locale)}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <FileTextIcon />
-            {t('linkResume')}
             <span className="visually-hidden">{t('opensInNewTab')}</span>
           </a>
         </li>
