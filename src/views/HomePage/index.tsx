@@ -11,7 +11,7 @@ import HomeView from '@views/Home';
 import { links } from '@utils/links';
 
 const siteUrl = 'https://www.luanpanno.dev';
-const socialImageUrl = `${siteUrl}/images/profile-pic.webp`;
+const photoUrl = `${siteUrl}/images/profile-pic.webp`;
 
 export type HomePageProps = {
   yearsOfExperience: number;
@@ -19,12 +19,24 @@ export type HomePageProps = {
 
 const HomePage: NextPage<HomePageProps> = ({ yearsOfExperience }) => {
   const { t } = useTranslation('common');
-  const isPortuguese = useLocale() === 'pt';
+  const locale = useLocale();
+  const isPortuguese = locale === 'pt';
   const canonicalUrl = isPortuguese ? `${siteUrl}/pt` : siteUrl;
+  // 1200×630 preview made by scripts/generate-images.mjs.
+  const socialImageUrl = `${siteUrl}/images/og-${locale}.png`;
 
   const structuredData = {
     '@context': 'https://schema.org',
     '@graph': [
+      {
+        '@type': 'ProfilePage',
+        '@id': `${canonicalUrl}#profile`,
+        url: canonicalUrl,
+        name: t('websiteTitle'),
+        inLanguage: isPortuguese ? 'pt-BR' : 'en',
+        mainEntity: { '@id': `${siteUrl}/#person` },
+        isPartOf: { '@id': `${siteUrl}/#website` },
+      },
       {
         '@type': 'Person',
         '@id': `${siteUrl}/#person`,
@@ -33,8 +45,27 @@ const HomePage: NextPage<HomePageProps> = ({ yearsOfExperience }) => {
         description: t('websiteDescription'),
         email: `mailto:${links.email}`,
         url: siteUrl,
-        image: socialImageUrl,
-        worksFor: { '@type': 'Organization', name: 'LovelyStay' },
+        image: photoUrl,
+        worksFor: {
+          '@type': 'Organization',
+          name: 'LovelyStay',
+          url: 'https://www.lovelystay.com',
+        },
+        alumniOf: {
+          '@type': 'CollegeOrUniversity',
+          name: 'Universidade Estácio de Sá',
+        },
+        knowsLanguage: ['pt-BR', 'en'],
+        knowsAbout: [
+          'TypeScript',
+          'React',
+          'Next.js',
+          'Node.js',
+          'PostgreSQL',
+          'Web accessibility',
+          'Software architecture',
+          'AI-assisted software development',
+        ],
         address: {
           '@type': 'PostalAddress',
           addressLocality: 'Rio de Janeiro',
@@ -75,8 +106,11 @@ const HomePage: NextPage<HomePageProps> = ({ yearsOfExperience }) => {
           content={isPortuguese ? 'en_US' : 'pt_BR'}
         />
         <meta property="og:image" content={socialImageUrl} />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content={t('ogImageAlt')} />
-        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={t('websiteTitle')} />
         <meta name="twitter:description" content={t('websiteDescription')} />
         <meta name="twitter:image" content={socialImageUrl} />
