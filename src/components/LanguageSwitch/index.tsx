@@ -1,11 +1,19 @@
 import { useTranslation } from 'next-i18next';
 import Link from 'next/link';
 
-import { useLocale } from '@hooks/useLocale';
+import { Locale, useLocale } from '@hooks/useLocale';
+
+import { rememberLocale } from '@utils/languagePreference';
 
 import { Container } from './styles';
 
-const languages = [
+const languages: {
+  locale: Locale;
+  href: string;
+  short: string;
+  labelKey: string;
+  hrefLang: string;
+}[] = [
   {
     locale: 'en',
     href: '/',
@@ -40,6 +48,7 @@ const LanguageSwitch = () => {
             aria-current={isCurrent ? 'true' : undefined}
             aria-label={t(labelKey)}
             scroll={false}
+            onClick={() => rememberLocale(locale)}
           >
             {short}
           </Link>
