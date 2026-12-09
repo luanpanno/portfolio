@@ -2,6 +2,7 @@
 import { appWithTranslation, useTranslation } from 'next-i18next';
 import type { AppProps } from 'next/app';
 import Head from 'next/head';
+import { useRouter } from 'next/router';
 import Script from 'next/script';
 import { useEffect } from 'react';
 import '@fontsource-variable/geist/wght.css';
@@ -20,6 +21,7 @@ import { ThemeProvider, useTheme } from '@contexts/ThemeContext';
 import { useLocale } from '@hooks/useLocale';
 
 import { env } from '@utils/env';
+import { rememberLocale } from '@utils/languagePreference';
 
 import nextI18NextConfig from '../../next-i18next.config';
 
@@ -65,12 +67,30 @@ const AppShell = ({ Component, pageProps }: AppProps) => {
   const { theme } = useTheme();
   const { t } = useTranslation('common');
   const locale = useLocale();
+  const router = useRouter();
 
   // _document sets <html lang> only on the first load. The language switch
   // navigates on the client, so keep the attribute in sync here.
   useEffect(() => {
     document.documentElement.lang = locale === 'pt' ? 'pt-BR' : 'en';
   }, [locale]);
+
+  // /en redirects to /?lang=en (see netlify.toml). Save English so the
+  // Portuguese redirect on / leaves this visitor alone, then clean the URL.
+  useEffect(() => {
+    const url = new URL(window.location.href);
+
+    if (url.searchParams.get('lang') !== 'en') return;
+
+    rememberLocale('en');
+    url.searchParams.delete('lang');
+    router.replace(`${url.pathname}${url.search}${url.hash}`, undefined, {
+      shallow: true,
+      scroll: false,
+    });
+    // Runs once on load; `router` is stable enough for this.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <StyledThemeProvider theme={theme}>

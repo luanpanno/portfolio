@@ -3,6 +3,15 @@
   command = "yarn build"
   publish = "out"
 
+# /en sends visitors here with ?lang=en: serve the English page as is, and
+# the app saves the choice in the nf_lang cookie and drops the query.
+[[redirects]]
+  from = "/"
+  to = "/index.html"
+  status = 200
+  force = true
+  query = { lang = ":lang" }
+
 # Visitors whose browser prefers Portuguese land on /pt, as Next.js locale
 # detection did before. Only the bare root redirects, so the EN link in the
 # language switch still works.
@@ -14,10 +23,10 @@
   conditions = { Language = ["pt"] }
 
 # English is the default locale and lives at /. Keep /en working for
-# links that spell the locale out.
+# links that spell the locale out, and keep Portuguese browsers on English.
 [[redirects]]
   from = "/en"
-  to = "/"
+  to = "/?lang=en"
   status = 301
   force = true
 
