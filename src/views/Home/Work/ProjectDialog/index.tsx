@@ -22,8 +22,13 @@ const ProjectDialog: React.FC<Props> = ({ project, onClose }) => {
   useEffect(() => {
     const dialog = dialogRef.current;
 
-    if (project && dialog && !dialog.open) {
+    if (!dialog) return;
+
+    if (project && !dialog.open) {
       dialog.showModal();
+    } else if (!project && dialog.open) {
+      // The hash was cleared from outside (for example Back): close too.
+      dialog.close();
     }
   }, [project]);
 
