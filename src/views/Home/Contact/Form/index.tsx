@@ -23,6 +23,12 @@ const initialTouched: Record<Field, boolean> = {
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+// FormSubmit's AJAX endpoint answers with JSON ({ success, message }), so a
+// failure (for example an unconfirmed address) shows up as an error here.
+const FORM_ENDPOINT = 'https://formsubmit.co/ajax/luanpanno@gmail.com';
+
+const maxLength = { name: 100, email: 254, message: 5000 };
+
 const ContactForm = () => {
   const { t } = useTranslation('common');
   const [values, setValues] = useState<FormFields>(initialValues);
@@ -85,6 +91,15 @@ const ContactForm = () => {
   ): Promise<void> => {
     event.preventDefault();
 
+    // Bots fill every field, people never see this one. Pretend it worked.
+    const honeypot = new FormData(event.currentTarget).get('_honey');
+
+    if (honeypot) {
+      setValues({ ...initialValues });
+      setSubmitStatus('success');
+      return;
+    }
+
     const nextErrors = getErrors(values);
 
     if (Object.keys(nextErrors).length > 0) {
@@ -107,17 +122,17 @@ const ContactForm = () => {
       formData.append('name', values.name.trim());
       formData.append('email', values.email.trim());
       formData.append('message', values.message.trim());
-      formData.append('_captcha', 'false');
+      formData.append('_subject', 'New message from luanpanno.dev');
+      formData.append('_template', 'table');
 
-      const response = await fetch(
-        'https://formsubmit.co/luanpanno@gmail.com',
-        {
-          method: 'POST',
-          body: formData,
-        },
-      );
+      const response = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: formData,
+      });
+      const result = (await response.json()) as { success?: string | boolean };
 
-      if (!response.ok) {
+      if (!response.ok || String(result.success) !== 'true') {
         throw new Error('Unable to submit the contact form');
       }
 
@@ -144,6 +159,16 @@ const ContactForm = () => {
         <h3 id="contact-form-heading">{t('contactFormTitle')}</h3>
         <p className="hint">{t('contactFormP')}</p>
       </div>
+      <div className="honeypot" aria-hidden="true">
+        <label htmlFor="contact-honey">Leave this field empty</label>
+        <input
+          id="contact-honey"
+          name="_honey"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
       <div className="row">
         <Input
           name="name"
@@ -154,6 +179,7 @@ const ContactForm = () => {
           value={values.name}
           onChange={handleChange}
           onBlur={handleBlur}
+          maxLength={maxLength.name}
           errorMessage={getFieldError('name')}
         />
         <Input
@@ -166,6 +192,7 @@ const ContactForm = () => {
           value={values.email}
           onChange={handleChange}
           onBlur={handleBlur}
+          maxLength={maxLength.email}
           errorMessage={getFieldError('email')}
         />
       </div>
@@ -178,6 +205,7 @@ const ContactForm = () => {
         value={values.message}
         onChange={handleChange}
         onBlur={handleBlur}
+        maxLength={maxLength.message}
         errorMessage={getFieldError('message')}
       />
       <div className="actions">

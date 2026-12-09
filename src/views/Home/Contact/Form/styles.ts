@@ -18,6 +18,14 @@ export const Form = styled.form`
     font-size: 0.9375rem;
   }
 
+  .honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
   .row {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
