@@ -68,14 +68,14 @@ const Hero = () => {
           </a>
         </li>
         <li>
-          <a href={links.linkedin} target="_blank" rel="noopener noreferrer">
+          <a href={links.linkedin} target="_blank" rel="me noopener noreferrer">
             <LinkedInIcon />
             LinkedIn
             <span className="visually-hidden">{t('opensInNewTab')}</span>
           </a>
         </li>
         <li>
-          <a href={links.github} target="_blank" rel="noopener noreferrer">
+          <a href={links.github} target="_blank" rel="me noopener noreferrer">
             <GitHubIcon />
             GitHub
             <span className="visually-hidden">{t('opensInNewTab')}</span>
