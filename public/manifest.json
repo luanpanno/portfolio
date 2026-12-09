@@ -1,16 +1,32 @@
 {
   "short_name": "Luan Panno",
-  "name": "Luan Panno | Software Engineer",
-  "description": "Portfolio of Luan Panno, Software Engineer building web products with React, Next.js, TypeScript, and Node.js.",
+  "name": "Luan Panno | Senior Full Stack Engineer",
+  "description": "Portfolio of Luan Panno, Senior Full Stack Engineer building web products with TypeScript, React, Next.js, Node.js, and PostgreSQL.",
   "icons": [
     {
-      "src": "favicon.ico",
-      "sizes": "64x64 32x32 24x24 16x16",
-      "type": "image/x-icon"
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
     }
   ],
   "start_url": "/",
   "display": "standalone",
-  "theme_color": "#faf8f5",
-  "background_color": "#faf8f5"
+  "theme_color": "#121212",
+  "background_color": "#121212"
 }
