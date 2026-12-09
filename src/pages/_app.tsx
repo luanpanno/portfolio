@@ -1,9 +1,7 @@
-/* eslint-disable max-len */
 import { appWithTranslation, useTranslation } from 'next-i18next';
 import type { AppProps } from 'next/app';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
-import Script from 'next/script';
 import { useEffect } from 'react';
 import '@fontsource-variable/geist/wght.css';
 import { ThemeProvider as StyledThemeProvider } from 'styled-components';
@@ -20,6 +18,7 @@ import { ThemeProvider, useTheme } from '@contexts/ThemeContext';
 
 import { useLocale } from '@hooks/useLocale';
 
+import { loadClarity, loadHotjar } from '@utils/analytics';
 import { env } from '@utils/env';
 import { rememberLocale } from '@utils/languagePreference';
 
@@ -29,38 +28,17 @@ const hasAnalyticsIntegrations = Boolean(
   env.hotjarProjectId || env.clarityProjectId,
 );
 
-const AnalyticsScripts = () => {
+const Analytics = () => {
   const { hasConsent } = useCookieConsent();
 
-  return (
-    <>
-      {hasConsent && env.hotjarProjectId && (
-        <Script id="hotjar-script" strategy="afterInteractive">
-          {`
-          (function(h,o,t,j,a,r){
-              h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
-              h._hjSettings={hjid:${env.hotjarProjectId},hjsv:6};
-              a=o.getElementsByTagName('head')[0];
-              r=o.createElement('script');r.async=1;
-              r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
-              a.appendChild(r);
-          })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
-        `}
-        </Script>
-      )}
-      {hasConsent && env.clarityProjectId && (
-        <Script id="clarity-script" strategy="afterInteractive">
-          {`
-        (function(c,l,a,r,i,t,y){
-            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-        })(window, document, "clarity", "script", "${env.clarityProjectId}");
-        `}
-        </Script>
-      )}
-    </>
-  );
+  useEffect(() => {
+    if (!hasConsent) return;
+
+    if (env.hotjarProjectId) loadHotjar(env.hotjarProjectId);
+    if (env.clarityProjectId) loadClarity(env.clarityProjectId);
+  }, [hasConsent]);
+
+  return null;
 };
 
 const AppShell = ({ Component, pageProps }: AppProps) => {
@@ -109,7 +87,7 @@ const AppShell = ({ Component, pageProps }: AppProps) => {
       <Component {...pageProps} />
       <GlobalStyles />
       {hasAnalyticsIntegrations && <CookieConsent />}
-      {hasAnalyticsIntegrations && <AnalyticsScripts />}
+      {hasAnalyticsIntegrations && <Analytics />}
     </StyledThemeProvider>
   );
 };
