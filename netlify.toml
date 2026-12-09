@@ -43,6 +43,10 @@
     X-Frame-Options = "DENY"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+    X-Permitted-Cross-Domain-Policies = "none"
+    # Content-Security-Policy is generated per build into out/_headers by
+    # scripts/security-headers.mjs (it allows inline scripts by hash).
 
 # Build output with hashed file names never changes, so browsers can keep it.
 [[headers]]

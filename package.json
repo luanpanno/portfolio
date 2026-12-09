@@ -4,7 +4,7 @@
   "version": "4.0.2",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/security-headers.mjs",
     "start": "next start",
     "lint": "eslint .",
     "analyze": "ANALYZE=true next build"
