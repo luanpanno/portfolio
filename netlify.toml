@@ -13,6 +13,19 @@
   force = true
   conditions = { Language = ["pt"] }
 
+# Missing URLs: Netlify serves 404.html (English) by default. These rules
+# are not forced, so they only apply when no file matches the path.
+[[redirects]]
+  from = "/pt/*"
+  to = "/404-pt"
+  status = 404
+
+[[redirects]]
+  from = "/*"
+  to = "/404-pt"
+  status = 404
+  conditions = { Language = ["pt"] }
+
 [[headers]]
   for = "/*"
   [headers.values]
