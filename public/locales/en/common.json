@@ -72,10 +72,11 @@
   "expLovelyStayLocation": "Portugal (remote from Brazil)",
   "expLovelyStayAbout": "Short-term rental manager with 1,500+ properties in Portugal.",
   "expLovelyStayHighlights": [
-    "Built and evolved 50+ modules of the operations dashboard used daily by staff (bookings, finance, revenue management, properties), from the React/Redux front end to Node.js services and PostgreSQL; made the bookings list 5.4× faster (p95, load tests).",
-    "Started the new Next.js website and booking engine from scratch, also powering Ando Living: website sales grew from 0.4% to 4.1% of all bookings (6.2% of booking value). Built direct-channel attribution (1% → 100% of direct bookings tracked) and, in 2026, bank transfer, business trips, and extra services at checkout.",
+    "Built and evolved 50+ modules of the operations dashboard used daily by staff (bookings, finance, revenue management, properties), from the React/Redux front end to Node.js services and PostgreSQL.",
+    "Co-created the Next.js website and booking engine from scratch (also running Ando Living), which took website sales from 0.4% to 4.1% of all bookings (6.2% of booking value); later added mid-term search and prices, plus extras, bank transfer, and business trips at checkout.",
+    "Built most of the frontend for splitting bookings into units and for multiroom bookings, part of the rework of inventory into buildings, room types, and units: room-type sales reached 7% of booking value in 2026, 3× 2025.",
     "Owned UI/UX and accessibility on guest-facing pages: mobile layouts, Radix UI and design tokens, ARIA, alt text, form labels, visible focus, and role-based tests.",
-    "Adopted an AI-agent workflow with Claude Code (spec, delegate, review, test) and wrote team commands for PR comments, PR testing, and changelogs; migrated end-to-end tests from Selenium to Playwright, cutting suite time by ~70%.",
+    "Adopted an AI-agent workflow with Claude Code (spec, delegate, review, test) and wrote team commands for PR comments, PR testing, and changelogs; led the TanStack Table and React Hook Form migrations and helped move end-to-end tests to Playwright (suite ~70% shorter).",
     "Sub-lead of a 6-engineer team, leading it for a period: code review, hiring, onboarding, and technical decisions."
   ],
   "expMetatronRole": "Full Stack Developer",
