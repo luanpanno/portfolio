@@ -72,10 +72,10 @@
   "expLovelyStayLocation": "Portugal (remoto, do Brasil)",
   "expLovelyStayAbout": "Gestora de aluguel de temporada com mais de 1.500 imóveis em Portugal.",
   "expLovelyStayHighlights": [
-    "Construí e evoluí mais de 50 módulos da dashboard de operações usada diariamente pela equipe (reservas, financeiro, revenue management, imóveis), do front-end em React/Redux aos serviços em Node.js e ao PostgreSQL.",
-    "Desenvolvi o site público em Next.js: busca, widget de reserva e página do imóvel no novo motor de reservas e, em 2026, transferência bancária, viagens de negócios e serviços extras no checkout.",
+    "Construí e evoluí mais de 50 módulos da dashboard de operações usada diariamente pela equipe (reservas, financeiro, revenue management, imóveis), do front-end em React/Redux aos serviços em Node.js e ao PostgreSQL; deixei a lista de reservas 5,4× mais rápida (p95, testes de carga).",
+    "Iniciei do zero o novo site e motor de reservas em Next.js, que também atende a Ando Living: as vendas pelos sites passaram de 0,4% para 4,1% das reservas (6,2% do valor reservado). Criei a atribuição de canal das reservas diretas (de 1% para 100% rastreadas) e, em 2026, transferência bancária, viagens de negócios e serviços extras no checkout.",
     "Responsável por UI/UX e acessibilidade nas telas do hóspede: layouts mobile, Radix UI e design tokens, ARIA, textos alternativos, rótulos, foco visível e testes role-based.",
-    "Adotei um fluxo com agentes de IA no Claude Code (especificar, delegar, revisar, testar) e criei comandos do time para tratar comentários de PR, testar pull requests e atualizar changelogs.",
+    "Adotei um fluxo com agentes de IA no Claude Code (especificar, delegar, revisar, testar) e criei comandos do time para comentários de PR, testes de PR e changelogs; migrei os testes end-to-end de Selenium para Playwright, reduzindo o tempo da suíte em ~70%.",
     "Sublíder de um time de 6 engenheiros, liderando a equipe por um período: revisão de código, contratação, onboarding e decisões técnicas."
   ],
   "expMetatronRole": "Desenvolvedor Full Stack",
