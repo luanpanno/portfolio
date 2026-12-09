@@ -13,6 +13,20 @@
   force = true
   conditions = { Language = ["pt"] }
 
+# English is the default locale and lives at /. Keep /en working for
+# links that spell the locale out.
+[[redirects]]
+  from = "/en"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/*"
+  to = "/:splat"
+  status = 301
+  force = true
+
 # Missing URLs: Netlify serves 404.html (English) by default. These rules
 # are not forced, so they only apply when no file matches the path.
 [[redirects]]
