@@ -55,7 +55,7 @@ const Experience = () => {
 
   return (
     <Section id="experience" title={t('titleExperience')}>
-      <List>
+      <List role="list">
         {jobs.map((job) => {
           const highlights = t(`exp${job.key}Highlights`, {
             returnObjects: true,

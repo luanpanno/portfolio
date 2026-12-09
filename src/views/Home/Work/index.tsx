@@ -29,7 +29,7 @@ const Work = () => {
 
   return (
     <Section id="work" title={t('titleWork')}>
-      <List>
+      <List role="list">
         {projects.map((project) => (
           <li key={project.id}>
             <Row

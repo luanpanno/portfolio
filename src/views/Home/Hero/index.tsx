@@ -60,7 +60,7 @@ const Hero = () => {
         </a>
       </Actions>
 
-      <Links aria-label={t('linksLabel')}>
+      <Links role="list" aria-label={t('linksLabel')}>
         <li>
           <a href={`mailto:${links.email}`}>
             <MailIcon />

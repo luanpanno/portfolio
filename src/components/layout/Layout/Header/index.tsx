@@ -16,7 +16,7 @@ const Header = () => {
   return (
     <Container>
       <Nav aria-label={t('mainNavigation')}>
-        <ul>
+        <ul role="list">
           <li>
             <a href={`${home}#experience`}>{t('navExperience')}</a>
           </li>
