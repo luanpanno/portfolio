@@ -3,27 +3,14 @@
   command = "yarn build"
   publish = "out"
 
-# /en sends visitors here with ?lang=en: serve the English page as is, and
-# the app saves the choice in the nf_lang cookie and drops the query.
-[[redirects]]
-  from = "/"
-  to = "/index.html"
-  status = 200
-  force = true
-  query = { lang = ":lang" }
-
-# Visitors whose browser prefers Portuguese land on /pt, as Next.js locale
-# detection did before. Only the bare root redirects, so the EN link in the
-# language switch still works.
-[[redirects]]
-  from = "/"
-  to = "/pt"
-  status = 302
-  force = true
-  conditions = { Language = ["pt"] }
+# No language redirect on / here: Netlify caches the result per
+# Accept-Language only, so a cookie-based choice would leak to other
+# visitors. src/pages/_document.tsx sends Portuguese browsers from / to /pt
+# with a small inline script instead, and it honours the saved choice.
 
 # English is the default locale and lives at /. Keep /en working for
-# links that spell the locale out, and keep Portuguese browsers on English.
+# links that spell the locale out. ?lang=en tells the inline script to save
+# English, so Portuguese browsers stay on the English page.
 [[redirects]]
   from = "/en"
   to = "/?lang=en"

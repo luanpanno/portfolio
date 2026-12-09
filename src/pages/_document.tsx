@@ -9,7 +9,30 @@ import Document, {
 import React from 'react';
 import { ServerStyleSheet } from 'styled-components';
 
+import { LANGUAGE_STORAGE_KEY } from '@utils/languagePreference';
+
 import i18nextConfig from '../../next-i18next.config';
+
+// Runs before the English home page paints. Sends a browser that prefers
+// Portuguese to /pt, unless the visitor chose English (language switch or a
+// /en link, which arrives as ?lang=en). Netlify cannot do this on its own:
+// its cache would ignore the saved choice.
+const languageRedirectScript = `(function () {
+  try {
+    var key = '${LANGUAGE_STORAGE_KEY}';
+    if (new URLSearchParams(location.search).get('lang') === 'en') {
+      localStorage.setItem(key, 'en');
+      return;
+    }
+    var saved = localStorage.getItem(key);
+    if (saved === 'en') return;
+    var preferred = (navigator.languages && navigator.languages[0]) ||
+      navigator.language || '';
+    if (saved === 'pt' || preferred.toLowerCase().indexOf('pt') === 0) {
+      location.replace('/pt' + location.hash);
+    }
+  } catch (e) {}
+})();`;
 
 export default class MyDocument extends Document {
   static async getInitialProps(
@@ -54,6 +77,11 @@ export default class MyDocument extends Document {
       >
         <Head>
           <meta charSet="utf-8" />
+          {this.props.__NEXT_DATA__.page === '/' && (
+            <script
+              dangerouslySetInnerHTML={{ __html: languageRedirectScript }}
+            />
+          )}
           <link rel="icon" href="/favicon.ico" />
           <link rel="manifest" href="/manifest.json" />
         </Head>

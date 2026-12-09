@@ -32,8 +32,12 @@ There is no test suite. Run lint, type check, and build to verify a change.
 
 - `src/pages`: routes and `getStaticProps` with `getTranslationProps(locale)` from `@utils/i18n`
 - `src/views/HomePage`: the home page component (`<Head>` SEO metadata, JSON-LD), shared by `/` and `/pt`
-- `netlify.toml`: build settings, security and cache headers, and the `/` → `/pt` redirect for
-  Portuguese browsers. There is no `headers()` or middleware in Next.js
+- `netlify.toml`: build settings, security and cache headers, `/en` → `/?lang=en`, and the PT/EN
+  404 rules. There is no `headers()` or middleware in Next.js
+- Language on `/`: an inline script in `_document.tsx` sends Portuguese browsers to `/pt` unless the
+  visitor chose English (stored in `localStorage` by the language switch or `?lang=en`). Do not
+  move this to a Netlify Language redirect with a cookie: Netlify caches `/` per Accept-Language
+  only, so one visitor's cookie choice would be served to others
 - `src/views/Home/*`: page sections (Hero, About, Work, Contact). Each one is a folder with `index.tsx` and `styles.ts`
 - `src/components/*`: shared UI (Section, Input, LanguageSwitch, ThemeToggle, LocalTime, CookieConsent, layout/Layout)
 - `src/contexts`: ThemeContext (light/dark: stored choice, otherwise dark) and CookieConsentContext
