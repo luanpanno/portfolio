@@ -63,7 +63,7 @@ const ProjectDialog: React.FC<Props> = ({ project, onClose }) => {
 
           <Image
             src={project.imageUrl}
-            alt=""
+            alt={t('projectImageAlt', { name: project.name })}
             width={1200}
             height={750}
             sizes="(max-width: 768px) 100vw, 640px"
@@ -94,7 +94,7 @@ const ProjectDialog: React.FC<Props> = ({ project, onClose }) => {
           </Details>
 
           {project.links.length > 0 ? (
-            <Links>
+            <Links role="list">
               {project.links.map((link) => (
                 <li key={link.href}>
                   <a href={link.href} target="_blank" rel="noopener noreferrer">

@@ -24,7 +24,7 @@ export const Container = styled.nav`
     color: ${(props) => props.theme.colors.text};
   }
 
-  a[aria-current='true'] {
+  a[aria-current='page'] {
     color: ${(props) => props.theme.colors.text};
     background-color: ${(props) => props.theme.colors.surface};
   }

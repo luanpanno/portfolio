@@ -48,6 +48,7 @@ const Contact = () => {
         <button type="button" onClick={copyEmail}>
           {isCopied ? <CheckIcon /> : <CopyIcon />}
           {isCopied ? t('emailCopied') : t('copyEmail')}
+          <span className="visually-hidden">{t('copyEmailContext')}</span>
         </button>
         <span className="visually-hidden" role="status">
           {isCopied ? t('emailCopiedAnnouncement') : ''}

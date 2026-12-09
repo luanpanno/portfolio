@@ -15,11 +15,7 @@ const CookieConsent = () => {
   }
 
   return (
-    <Container
-      role="dialog"
-      aria-live="polite"
-      aria-label={t('cookieConsentText')}
-    >
+    <Container as="section" aria-label={t('cookieConsentLabel')}>
       <Content>
         <p>{t('cookieConsentText')}</p>
         <Actions>

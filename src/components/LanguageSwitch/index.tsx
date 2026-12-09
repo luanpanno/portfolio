@@ -45,7 +45,7 @@ const LanguageSwitch = () => {
             href={href}
             hrefLang={hrefLang}
             lang={hrefLang}
-            aria-current={isCurrent ? 'true' : undefined}
+            aria-current={isCurrent ? 'page' : undefined}
             aria-label={t(labelKey)}
             scroll={false}
             onClick={() => rememberLocale(locale)}
