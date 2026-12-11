@@ -1,185 +1,157 @@
-# 🚀 Luan Panno Portfolio
+<div align="center">
+
+# Luan Panno · Portfolio
+
+**Senior Full Stack Engineer.** Building web products end to end, from the
+database to accessible interfaces, with AI agents in the loop.
+
+[**luanpanno.dev**](https://www.luanpanno.dev) ·
+[Português](https://www.luanpanno.dev/pt) ·
+[Resume](https://www.luanpanno.dev/resume/luan-panno-resume-en.pdf) ·
+[LinkedIn](https://www.linkedin.com/in/luanpanno)
 
 [![Netlify Status](https://api.netlify.com/api/v1/badges/d7aff8f9-2791-4ea4-882d-69f2bfcde0f2/deploy-status)](https://app.netlify.com/sites/luanpanno-portfolio/deploys)
+![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
+![React 19](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![styled-components](https://img.shields.io/badge/styled--components-6-DB7093?logo=styledcomponents&logoColor=white)
 
-Personal portfolio and landing page built with Next.js, React, TypeScript, styled-components, and `next-i18next`.
+<br />
 
-The project is designed to present my profile, selected work, and contact information in a clean bilingual experience with polished UI, SEO-friendly metadata, and a lightweight, responsive frontend.
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset=".github/assets/screenshot-light.webp" />
+  <img alt="The portfolio home page: name, job title, headline, and contact buttons" src=".github/assets/screenshot-dark.webp" width="860" />
+</picture>
 
-## Live Website
+</div>
 
-[www.luanpanno.dev](https://www.luanpanno.dev)
+## About
+
+My personal site: a single, fast, bilingual page with my profile, experience,
+selected projects, and a contact form. It is a static export of a Next.js app,
+served by Netlify with no server code at all.
+
+The goal is a page that reads well, loads instantly, and works for everyone,
+so the small details got as much attention as the layout.
 
 ## Highlights
 
-- Bilingual experience in English and Portuguese
-- Light and dark themes
-- Responsive one-page portfolio layout
-- SEO and social sharing metadata
-- Accessible navigation, form, and content structure
-- Cookie-consent-aware analytics loading
-- Lightweight contact form with client-side validation
-- Optimized images, local fonts, and bundle-aware setup
+- **Bilingual.** English at `/`, Portuguese at `/pt`. Portuguese browsers are
+  sent to `/pt` automatically, and an explicit language choice is remembered.
+- **Light and dark themes.** Dark by default, with the choice saved per visitor.
+- **Accessible.** Semantic landmarks, keyboard navigation, a visible focus
+  ring, labelled form fields, contrast checked in both themes, and reduced
+  motion support.
+- **SEO ready.** Per-locale titles and descriptions, `hreflang`, canonical URLs,
+  Open Graph and Twitter cards, JSON-LD `Person` data, sitemap, and manifest.
+- **Privacy first.** Analytics (Hotjar, Clarity) load only after the visitor
+  accepts cookies, and only when their IDs are configured.
+- **Hardened.** A strict Content-Security-Policy is generated on every build,
+  allowing each inline script by its SHA-256 hash instead of `unsafe-inline`.
+- **Lightweight.** Static HTML, one self-hosted variable font, WebP images
+  served through the Netlify Image CDN, and long-lived caching for hashed
+  assets.
 
-## Tech Stack
+## Tech stack
 
-- Next.js 16
-- React 19
-- TypeScript
-- styled-components
-- next-i18next / i18next / react-i18next
-- ESLint + Prettier
-- Sharp for image optimization
+| Area      | Tools                                                   |
+| --------- | ------------------------------------------------------- |
+| Framework | Next.js 16 (Pages Router, static export), React 19      |
+| Language  | TypeScript                                              |
+| Styling   | styled-components 6, design tokens, CSS variables       |
+| i18n      | next-i18next, i18next, react-i18next                    |
+| Font      | Geist Variable (self-hosted with Fontsource)            |
+| Quality   | ESLint 9, Prettier, enforced import order               |
+| Hosting   | Netlify (static hosting, Image CDN, headers, redirects) |
+| Forms     | formsubmit.co                                           |
 
-## Project Sections
+## Getting started
 
-The homepage is organized as a single landing page with the following sections:
-
-- Hero
-- Selected projects
-- Contact
-
-The project also includes:
-
-- Custom 404 page
-- Locale-aware SEO metadata
-- Sitemap and `robots.txt`
-- Web app manifest
-
-## Getting Started
-
-### Prerequisites
-
-Before running the project locally, make sure you have:
-
-- Node.js 20 or newer
-- Yarn Classic (`1.x`)
-
-### Installation
-
-Install dependencies:
+You need **Node.js 20+** and **Yarn Classic (1.x)**.
 
 ```bash
+git clone https://github.com/luanpanno/portfolio.git
+cd portfolio
 yarn
-```
-
-Start the development server:
-
-```bash
 yarn dev
 ```
 
-The app will be available at [http://localhost:3000](http://localhost:3000).
+Open [localhost:3000](http://localhost:3000), or
+[localhost:3000/pt](http://localhost:3000/pt) for Portuguese.
 
-## Available Scripts
+### Scripts
 
-```bash
-yarn dev
-```
+| Command        | What it does                                                      |
+| -------------- | ----------------------------------------------------------------- |
+| `yarn dev`     | Starts the development server                                     |
+| `yarn build`   | Exports the static site to `out/` and writes its security headers |
+| `yarn lint`    | Runs ESLint and Prettier                                          |
+| `yarn analyze` | Builds with the bundle analyzer                                   |
 
-Starts the local development server.
+Run `npx tsc --noEmit` for a type check. There is no test suite: lint, type
+check, and build are the checks.
 
-```bash
-yarn build
-```
+> [!NOTE]
+> In production, images go through the Netlify Image CDN. A plain local
+> `yarn build` therefore shows no images; serve it with `netlify dev` to see
+> them.
 
-Creates an optimized production build.
+### Environment variables
 
-```bash
-yarn start
-```
-
-Runs the production server after a build.
-
-```bash
-yarn lint
-```
-
-Runs ESLint across the project.
-
-```bash
-yarn analyze
-```
-
-Builds the project with the Next.js bundle analyzer enabled.
-
-## Environment Variables
-
-These variables are optional. If they are not set, the portfolio still works normally.
+Both are optional. Without them the site works the same, with no analytics.
 
 ```bash
 NEXT_PUBLIC_CLARITY_PROJECT_ID=
 NEXT_PUBLIC_HOTJAR_PROJECT_ID=
 ```
 
-Notes:
-
-- Analytics scripts are only loaded after the visitor accepts cookie consent.
-- If you do not use Hotjar or Microsoft Clarity, you can leave these values undefined.
-
-## Internationalization
-
-The portfolio supports two locales:
-
-- English (`en`)
-- Portuguese (`pt`)
-
-Translations are stored in:
-
-- `public/locales/en/common.json`
-- `public/locales/pt/common.json`
-
-Locale configuration is handled through `next-i18next`.
-
-## Project Structure
+## Project structure
 
 ```text
-.
-├── public
-│   ├── images
-│   ├── locales
-│   ├── manifest.json
-│   ├── robots.txt
-│   └── sitemap.xml
-├── src
-│   ├── assets
-│   ├── components
-│   ├── contexts
-│   ├── hooks
-│   ├── pages
-│   ├── utils
-│   └── views
-├── next.config.js
-├── next-i18next.config.js
-└── package.json
+src/
+├── pages/            # Routes: / (English), /pt (Portuguese), 404 pages
+├── views/
+│   ├── HomePage/     # Page shell shared by both locales: SEO tags, JSON-LD
+│   └── Home/         # Sections: Hero, About, Experience, Work, Contact
+├── components/       # Shared UI: Section, Input, LanguageSwitch, ThemeToggle…
+├── contexts/         # Theme and cookie consent
+├── hooks/            # useLocale (reads the locale from the route)
+├── assets/styles/    # Theme tokens, global styles, reset
+└── utils/            # i18n helpers, links, image loader
+public/
+├── locales/{en,pt}/  # Translations
+├── images/           # Profile photo, project screenshots, social previews
+└── resume/           # Resume PDFs in English and Portuguese
+scripts/
+├── security-headers.mjs  # Builds the hash-based CSP after `next build`
+└── generate-images.mjs   # Renders the social preview images and icons
+netlify.toml          # Build, headers, redirects, localized 404s
 ```
 
-## Notable Implementation Details
+## How a few things work
 
-- Styled-components are compiled through the Next.js compiler.
-- Fonts are self-hosted through `@fontsource`.
-- The contact form submits through `formsubmit.co`.
-- Analytics are gated behind cookie consent.
-- The site includes structured data and social metadata for better sharing and discoverability.
+- **Two locales on a static site.** Next.js i18n routing does not work with
+  `output: 'export'`, so `/` and `/pt` are separate pages that render the same
+  view. A small inline script in `_document.tsx` handles the redirect for
+  Portuguese browsers, because Netlify would cache a cookie-based redirect for
+  everyone.
+- **Projects are data.** Each project is an entry in
+  [`src/views/Home/Work/projects.ts`](src/views/Home/Work/projects.ts), with its
+  copy in the locale files and a screenshot in `public/images/projects/`.
+- **Social previews are generated.** `node scripts/generate-images.mjs` builds
+  the Open Graph images and icons from the locale files, so they never drift
+  from the page copy.
 
-## Deployment
+## Built with AI agents
 
-The project is currently deployed with Netlify and available at:
-
-- [https://www.luanpanno.dev](https://www.luanpanno.dev)
-
-You can also deploy it on any platform that supports Next.js.
-
-## Development Notes
-
-- This project uses the Pages Router.
-- The portfolio is intentionally kept lightweight and content-focused.
-- `sharp` is included for image optimization in production builds.
+This repo is set up for working with [Claude Code](https://claude.com/claude-code).
+[`CLAUDE.md`](CLAUDE.md) documents the conventions, and `.claude/` holds
+project skills (design, styling, accessibility, SEO, i18n, performance), slash
+commands such as `/add-project` and `/verify`, and review agents for UI,
+accessibility, and SEO.
 
 ## Contact
 
-If you want to get in touch with me:
-
 - Email: [luanpanno@gmail.com](mailto:luanpanno@gmail.com)
 - LinkedIn: [linkedin.com/in/luanpanno](https://www.linkedin.com/in/luanpanno)
-- GitHub: [github.com/luanpanno](https://github.com/luanpanno)
+- GitHub: [@luanpanno](https://github.com/luanpanno)
