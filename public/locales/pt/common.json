@@ -107,9 +107,10 @@
     "Lê CBZ, CBR, CB7, PDF, EPUB e pastas de imagens, com biblioteca organizada por série e progresso de leitura em todo lugar.",
     "Se adapta à tela: uma página no celular, páginas duplas no tablet e troca ao vivo nos dobráveis quando abrem. A animação de virar a página é escrita em shaders AGSL.",
     "Um repositório compartilhado guarda o roadmap, o design system e as skills do Claude Code que os repositórios do app e do site usam.",
+    "O site está no ar em getkaplow.app: Next.js estático em inglês e português, feito para WCAG 2.2 AA, sem cookies nem rastreadores.",
     "Sem contas, analytics ou anúncios. Em inglês e português do Brasil."
   ],
-  "projectKaplowStatus": "Versão 0.8.2, em preparação para a Google Play",
+  "projectKaplowStatus": "Versão 0.8.2. Site no ar; lançamento na Google Play em preparação",
   "projectOriaSummary": "App de lembretes organizado por prazos e tarefas recorrentes",
   "projectOriaDescription": "Um app full stack de lembretes para reuniões, contas, remédios, manutenção do carro e tudo que se repete: um painel tranquilo que mostra o que vence, o que está atrasado e o que vem depois. Monorepo com app web e API REST, feito com Claude Code e Codex.",
   "projectOriaHighlights": [

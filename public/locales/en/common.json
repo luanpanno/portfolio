@@ -107,9 +107,10 @@
     "Reads CBZ, CBR, CB7, PDF, EPUB, and image folders, with a library organized by series and reading progress everywhere.",
     "Adapts to the screen: single pages on phones, two-page spreads on tablets, and a live switch on foldables as they open. The page-curl animation is written as AGSL shaders.",
     "A shared repository holds the roadmap, the design system, and the Claude Code skills that both the app and the website repositories use.",
+    "The website is live at getkaplow.app: a static Next.js site in English and Portuguese, built to WCAG 2.2 AA, with no cookies or trackers.",
     "No accounts, analytics, or ads. Available in English and Brazilian Portuguese."
   ],
-  "projectKaplowStatus": "Version 0.8.2, getting ready for Google Play",
+  "projectKaplowStatus": "Version 0.8.2. Website live; Google Play release in preparation",
   "projectOriaSummary": "Reminder app organized around deadlines and recurring tasks",
   "projectOriaDescription": "A full stack reminder app for meetings, bills, medicine, car maintenance, and everything that repeats: one calm dashboard that shows what's due, what's late, and what's next. A monorepo with a web app and a REST API, built with Claude Code and Codex.",
   "projectOriaHighlights": [

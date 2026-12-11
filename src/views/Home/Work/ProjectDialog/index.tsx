@@ -98,7 +98,7 @@ const ProjectDialog: React.FC<Props> = ({ project, onClose }) => {
             </div>
           </Details>
 
-          {project.links.length > 0 ? (
+          {project.links.length > 0 && (
             <Links role="list">
               {project.links.map((link) => (
                 <li key={link.href}>
@@ -114,7 +114,9 @@ const ProjectDialog: React.FC<Props> = ({ project, onClose }) => {
                 </li>
               ))}
             </Links>
-          ) : (
+          )}
+          {/* A live site can still have private code. */}
+          {!project.links.some((link) => link.kind === 'code') && (
             <p className="private">
               <LockIcon />
               {t('projectPrivateCode')}

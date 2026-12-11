@@ -25,7 +25,7 @@ export const projects: Project[] = [
     year: '2026',
     imageUrl: '/images/projects/kaplow.webp',
     stack: ['Kotlin', 'Jetpack Compose', 'Next.js', 'GitHub Actions'],
-    links: [],
+    links: [{ kind: 'live', href: 'https://getkaplow.app' }],
   },
   {
     id: 'oria',
